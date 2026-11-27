@@ -1533,15 +1533,6 @@ REM ****************************************************************************
 echo.
 echo Adding new BIOS files as required...
 echo.
-ping -n 1 127.0.0.1 >nul
-del /Q ..\..\bios\fmtowns\fmt_dic.rom >nul 2>&1
-del /Q ..\..\bios\fmtowns\fmt_dos.rom >nul 2>&1
-del /Q ..\..\bios\fmtowns\fmt_fnt.rom >nul 2>&1
-del /Q ..\..\bios\fmtowns\fmt_sys.rom >nul 2>&1
-del /Q ..\..\bios\fmtownsux\fmt_dic.rom >nul 2>&1
-del /Q ..\..\bios\fmtownsux\fmt_dos.rom >nul 2>&1
-del /Q ..\..\bios\fmtownsux\fmt_fnt.rom >nul 2>&1
-del /Q ..\..\bios\fmtownsux\fmt_sys.rom >nul 2>&1
 ping -n 2 127.0.0.1 >nul
 rclone copy PixN-Themes-SH:/update/RetroBat/BIOS_Updates/Sync/bios ..\..\bios --progress --ignore-existing --modify-window 2s
 echo.
