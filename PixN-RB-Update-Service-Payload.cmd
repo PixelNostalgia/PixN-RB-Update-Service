@@ -1,5 +1,5 @@
 @echo off
-title PixN Update Service v8.23
+title PixN Update Service v8.24
 pushd %1
 
 REM Text color code for Light Green is A
@@ -93,7 +93,7 @@ type ASCII.txt
 
 echo.
 echo Pixel Nostalgia updater running...
-echo Version 8.23
+echo Version 8.24
 echo.
 ping -n 3 127.0.0.1 >nul
 cls
@@ -1609,6 +1609,35 @@ echo dolphin-bios-v1 > .\Flags\dolphin-bios-v1
 :SKIP
 echo.
 ping -n 1 127.0.0.1 >nul
+
+REM *******************************************************************************************************************************************************************************************
+REM This section downloads addidtional BIOS files for other systems outside the BIOS folder...
+REM *******************************************************************************************************************************************************************************************
+
+echo Checking addidtional BIOS files for other systems...
+echo.
+ping -n 2 127.0.0.1 >nul
+IF EXIST ".\Flags\outside-bios-v1" goto SKIP
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/emulators/jynx/lynx48-1.rom -O ..\..\emulators\jynx\lynx48-1.rom >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/emulators/jynx/lynx48-2.rom -O ..\..\emulators\jynx\lynx48-2.rom >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/emulators/jynx/lynx96-1.rom -O ..\..\emulators\jynx\lynx96-1.rom >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/emulators/jynx/lynx96-2.rom -O ..\..\emulators\jynx\lynx96-2.rom >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/emulators/jynx/lynx96-3.rom -O ..\..\emulators\jynx\lynx96-3.rom >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/emulators/jynx/lynx96-3-scorpion.rom -O ..\..\emulators\jynx\lynx96-3-scorpion.rom >nul 2>&1
+
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/roms/model1/model1io.zip -O ..\..\roms\model1\model1io.zip >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/roms/model1/model1io2.zip -O ..\..\roms\model1\model1io2.zip >nul 2>&1
+
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/roms/hikaru/hikaru.zip -O ..\..\roms\hikaru\hikaru.zip >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/roms/hikaru/mie.zip -O ..\..\roms\hikaru\mie.zip >nul 2>&1
+
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/roms/neogeo/neogeo.zip -O ..\..\roms\neogeo\neogeo.zip >nul 2>&1
+
+ping -n 2 127.0.0.1 >nul
+echo outside-bios-v1 > .\Flags\outside-bios-v1
+:SKIP
+echo.
+ping -n 2 127.0.0.1 >nul
 
 
 REM *******************************************************************************************************************************************************************************************
