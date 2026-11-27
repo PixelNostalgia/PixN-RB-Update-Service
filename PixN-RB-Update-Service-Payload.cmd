@@ -1534,6 +1534,9 @@ echo.
 echo Adding new BIOS files as required...
 echo.
 ping -n 2 127.0.0.1 >nul
+rmdir /S /Q ..\..\bios\fmtowns >nul 2>&1
+del /Q "..\..\bios\[BIOS] SNK Neo Geo Pocket (Japan, Europe) (En,Ja).ngp" >nul 2>&1
+ping -n 2 127.0.0.1 >nul
 rclone copy PixN-Themes-SH:/update/RetroBat/BIOS_Updates/Sync/bios ..\..\bios --progress --ignore-existing --modify-window 2s
 echo.
 ping -n 1 127.0.0.1 >nul
