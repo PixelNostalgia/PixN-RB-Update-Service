@@ -1,5 +1,5 @@
 @echo off
-title PixN Update Service v8.24
+title PixN Update Service v8.25
 pushd %1
 
 REM Text color code for Light Green is A
@@ -28,6 +28,8 @@ mkdir Scripts >nul 2>&1
 mkdir Flags >nul 2>&1
 mkdir RGSDownloadService >nul 2>&1
 mkdir PortableGit >nul 2>&1
+mkdir Member-Config >nul 2>&1
+mkdir Member-Config\Custom-cfgs >nul 2>&1
 IF EXIST ".\Flags\pixn-core-files-v1" goto SKIP
 del /Q pixn-core-files.7z >nul 2>&1
 curl --insecure -O "http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Update_Service/_PixN_ReadMe.txt" >nul 2>&1
@@ -93,7 +95,7 @@ type ASCII.txt
 
 echo.
 echo Pixel Nostalgia updater running...
-echo Version 8.24
+echo Version 8.25
 echo.
 ping -n 3 127.0.0.1 >nul
 cls
