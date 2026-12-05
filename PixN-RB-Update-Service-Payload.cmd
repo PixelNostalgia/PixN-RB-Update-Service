@@ -282,7 +282,7 @@ wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies https:
 if %ERRORLEVEL% neq 0 (
     echo ...Download Failed! - Skipping...
     %handle_error%
-	got SKIP
+	goto SKIP
 ) else (
     echo ...Download Completed Successfully...
 )
