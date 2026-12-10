@@ -351,7 +351,7 @@ REM ****************************************************************************
 echo.
 echo Scanning for and removing duplicate PS3 launch shortcuts... (if required)
 echo.
-powershell -ExecutionPolicy Bypass -File ".\Scripts\Remove-Dupe-PS3-Shortcuts.ps1"
+powershell -ExecutionPolicy Bypass -File ".\Remove-Dupe-PS3-Shortcuts.ps1"
 
 
 
