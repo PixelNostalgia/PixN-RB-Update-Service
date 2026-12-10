@@ -68,6 +68,7 @@ del /Q RB-v6-Settings.cmd >nul 2>&1
 del /Q RB-v7-Settings.cmd >nul 2>&1
 del /Q RB-v8-Settings.cmd >nul 2>&1
 del /Q Set-DOSBoxOSRAMDisk.cmd >nul 2>&1
+del /Q Remove-Dupe-PS3-Shortcuts.ps1 >nul 2>&1
 ping -n 2 127.0.0.1 >nul
 REM Download Latest...
 wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies https://raw.githubusercontent.com/PixelNostalgia/PixN-RB-Update-Service/main/Scripts/PixN-Reset.cmd -O .\Scripts\PixN-Reset.cmd >nul 2>&1
@@ -83,6 +84,7 @@ wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies https:
 wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies https://raw.githubusercontent.com/PixelNostalgia/PixN-RB-Update-Service/main/Scripts/RB-v7-Settings.cmd -O .\Scripts\RB-v7-Settings.cmd >nul 2>&1
 wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies https://raw.githubusercontent.com/PixelNostalgia/PixN-RB-Update-Service/main/Scripts/RB-v8-Settings.cmd -O .\Scripts\RB-v8-Settings.cmd >nul 2>&1
 wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies https://raw.githubusercontent.com/PixelNostalgia/PixN-RB-Update-Service/main/Scripts/Get-RB-Folder.cmd -O ..\..\emulationstation\.emulationstation\scripts\start\Get-RB-Folder.cmd >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies https://raw.githubusercontent.com/PixelNostalgia/PixN-RB-Update-Service/main/Scripts/Remove-Dupe-PS3-Shortcuts.ps1 -O .\Scripts\Remove-Dupe-PS3-Shortcuts.ps1 >nul 2>&1
 
 REM Script to send the window full screen
 REM powershell -ExecutionPolicy Bypass -File ".\Scripts\Send-F11Fullscreen.ps1"
