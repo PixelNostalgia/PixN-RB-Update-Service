@@ -1,5 +1,5 @@
 @echo off
-title PixN Update Service v8.26
+title PixN Update Service v8.27
 pushd %1
 
 REM Text color code for Light Green is A
@@ -95,7 +95,7 @@ type ASCII.txt
 
 echo.
 echo Pixel Nostalgia updater running...
-echo Version 8.26
+echo Version 8.27
 echo.
 ping -n 3 127.0.0.1 >nul
 cls
@@ -1637,6 +1637,11 @@ wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http:/
 wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/roms/hikaru/mie.zip -O ..\..\roms\hikaru\mie.zip >nul 2>&1
 
 wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/roms/neogeo/neogeo.zip -O ..\..\roms\neogeo\neogeo.zip >nul 2>&1
+
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/qsound.zip -O ..\..\roms\cps2\qsound.zip >nul 2>&1
+
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/tms32031.zip -O ..\..\roms\gaelco\tms32031.zip >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/BIOS_Updates/Sync/bios/tms320c31.zip -O ..\..\roms\gaelco\tms320c31.zip >nul 2>&1
 
 ping -n 2 127.0.0.1 >nul
 echo outside-bios-v1 > .\Flags\outside-bios-v1
