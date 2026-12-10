@@ -344,6 +344,17 @@ ping -n 1 127.0.0.1 >nul
 del /Q ..\..\emulationstation\.emulationstation\es_systems_model1.cfg >nul 2>&1
 ping -n 1 127.0.0.1 >nul
 
+REM *******************************************************************************************************************************************************************************************
+REM This section removes duplicate entries from the PS3 pack as RetroBat now supports .psn shortcuts...
+REM *******************************************************************************************************************************************************************************************
+
+echo.
+echo Scanning for and removing duplicate PS3 launch shortcuts... (if required)
+echo.
+powershell -ExecutionPolicy Bypass -File ".\Scripts\Remove-Dupe-PS3-Shortcuts.ps1"
+
+
+
 :END
 
 REM *******************************************************************************************************************************************************************************************
