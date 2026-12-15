@@ -1,5 +1,5 @@
 @echo off
-title PixN Update Service v8.28
+title PixN Update Service v8.29
 pushd %1
 
 REM Text color code for Light Green is A
@@ -97,7 +97,7 @@ type ASCII.txt
 
 echo.
 echo Pixel Nostalgia updater running...
-echo Version 8.28
+echo Version 8.29
 echo.
 ping -n 3 127.0.0.1 >nul
 cls
@@ -1153,9 +1153,9 @@ echo.
 echo Checking for WinUAE emulator updates...
 echo.
 ping -n 1 127.0.0.1 >nul
-IF EXIST ".\Flags\WinUAE-v2" goto SKIP
-del /Q winuae_sep2026.7z >nul 2>&1
-wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/winuae_sep2026.7z >nul 2>&1
+IF EXIST ".\Flags\WinUAE-v3" goto SKIP
+del /Q winuae_dec2026.7z >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/winuae_dec2026.7z >nul 2>&1
 if %ERRORLEVEL% neq 0 (
     echo ...Download Failed! - Skipping...
 	echo.
@@ -1165,13 +1165,13 @@ if %ERRORLEVEL% neq 0 (
     echo ...Download Completed Successfully...
 	echo.
 )
-ping -n 1 127.0.0.1 >nul
-ren ..\..\emulators\winuae winuae.old >nul 2>&1
+REM ping -n 1 127.0.0.1 >nul
+REM ren ..\..\emulators\winuae winuae.old >nul 2>&1
 ping -n 2 127.0.0.1 >nul
-7z x winuae_sep2026.7z -aoa -p22446688 -o..\..\emulators\ >nul 2>&1
+7z x winuae_dec2026.7z -aoa -p22446688 -o..\..\emulators\ >nul 2>&1
 ping -n 1 127.0.0.1 >nul
-del /Q winuae_sep2026.7z >nul 2>&1
-echo WinUAE-v2 > .\Flags\WinUAE-v2
+del /Q winuae_dec2026.7z >nul 2>&1
+echo WinUAE-v3 > .\Flags\WinUAE-v3
 :SKIP
 echo.
 ping -n 1 127.0.0.1 >nul
