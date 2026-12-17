@@ -60,6 +60,7 @@ REM ****************************************************************************
 echo.
 echo Renaming Hypseus related game folders...
 echo.
+IF EXIST ".\Flags\Skip-Hypseus-Rename" goto SKIP
 cd ..\..
 set "HypROMsPath1=%cd%\roms\daphne"
 set "HypROMsPath2=%cd%\roms\singe"
@@ -87,6 +88,7 @@ REM move %cd%\roms\snes-msu %cd%\roms\snes-msu1
 REM move %cd%\roms\gb-msu %cd%\roms\sgb-msu1
 REM move %cd%\roms\o2em %cd%\roms\odyssey2
 REM move %cd%\roms\casloopy %cd%\roms\loopy
+:SKIP
 
 REM *******************************************************************************************************************************************************************************************
 REM Replacing .daphne with .hypseus in the gamelist.xml...
