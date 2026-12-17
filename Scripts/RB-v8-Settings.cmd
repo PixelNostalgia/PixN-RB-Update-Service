@@ -259,8 +259,6 @@ ping -n 1 127.0.0.1 >nul
 
 REM *******************************************************************************************************************************************************************************************
 
-REM *******************************************************************************************************************************************************************************************
-
 :CHECKv8.3+
 >nul findstr /l /c:"8.3" /c:"8.4" /c:"8.5" /c:"8.6" /c:"8.7" /c:"8.8" /c:"8.9" ..\..\system\version.info && (
   echo You are running RetroBat v8.3 or higher...
@@ -314,7 +312,6 @@ ping -n 1 127.0.0.1 >nul
 REM for %%i in (..\..\roms\doom\*.gzdoom) do cscript replace.vbs "%%i" "../../roms/gzdoom/" "../../roms/doom/" > NUL
 
 :SKIP
-REM *******************************************************************************************************************************************************************************************
 
 REM *******************************************************************************************************************************************************************************************
 
@@ -353,7 +350,77 @@ echo Scanning for and removing duplicate PS3 launch shortcuts... (if required)
 echo.
 powershell -ExecutionPolicy Bypass -File ".\Scripts\Remove-Dupe-PS3-Shortcuts.ps1"
 
+REM *******************************************************************************************************************************************************************************************
+REM This adds/updates the PixN custom launchers...
+REM *******************************************************************************************************************************************************************************************
 
+echo.
+echo Adding new PixN emulators... (if required)
+echo.
+ping -n 1 127.0.0.1 >nul
+IF EXIST ".\Flags\Add-PixN-Emulators-v1" goto SKIP
+del /Q pixn-linux-arcade-loader.7z >nul 2>&1
+del /Q pixn-windows-arcade-loader.7z >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/pixn-linux-arcade-loader.7z >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/pixn-windows-arcade-loader.7z >nul 2>&1
+if %ERRORLEVEL% neq 0 (
+    echo ...Download Failed! - Skipping...
+    %handle_error%
+	goto SKIP
+) else (
+    echo ...Download Completed Successfully...
+)
+ping -n 1 127.0.0.1 >nul
+echo.
+7z x pixn-linux-arcade-loader.7z -aoa -p22446688 -o..\..\emulators\ >nul 2>&1
+7z x pixn-windows-arcade-loader.7z -aoa -p22446688 -o..\..\emulators\ >nul 2>&1
+ping -n 1 127.0.0.1 >nul
+del /Q pixn-linux-arcade-loader.7z >nul 2>&1
+del /Q pixn-windows-arcade-loader.7z >nul 2>&1
+echo Add-PixN-Emulators-v1 > .\Flags\Add-PixN-Emulators-v1
+:SKIP
+echo.
+ping -n 1 127.0.0.1 >nul
+
+REM *******************************************************************************************************************************************************************************************
+
+echo.
+echo Updating PixN emulators... (if required)
+echo.
+ping -n 1 127.0.0.1 >nul
+IF EXIST ".\Flags\PixN-Emulators-v1" goto SKIP
+del /Q pixn-linux-arcade-loader-v1.7z >nul 2>&1
+del /Q pixn-windows-arcade-loader-v1.7z >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/pixn-linux-arcade-loader-v1.7z >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/pixn-windows-arcade-loader-v1.7z >nul 2>&1
+if %ERRORLEVEL% neq 0 (
+    echo ...Download Failed! - Skipping...
+    %handle_error%
+	goto SKIP
+) else (
+    echo ...Download Completed Successfully...
+)
+ping -n 1 127.0.0.1 >nul
+echo.
+7z x pixn-linux-arcade-loader-v1.7z -aoa -p22446688 -o..\..\emulators\ >nul 2>&1
+7z x pixn-windows-arcade-loader-v1.7z -aoa -p22446688 -o..\..\emulators\ >nul 2>&1
+ping -n 1 127.0.0.1 >nul
+del /Q pixn-linux-arcade-loader-v1.7z >nul 2>&1
+del /Q pixn-windows-arcade-loader-v1.7z >nul 2>&1
+echo PixN-Emulators-v1 > .\Flags\PixN-Emulators-v1
+:SKIP
+echo.
+ping -n 1 127.0.0.1 >nul
+
+REM *******************************************************************************************************************************************************************************************
+
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies "http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Other_Updates/emulatorlauncher-pixn.exe" -O "..\..\emulationstation\emulatorlauncher-pixn.exe" >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies "http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Other_Updates/pixn-mount.exe" -O "..\..\emulationstation\mount.exe" >nul 2>&1
+
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies "http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Other_Updates/es_features_pixn-linux-arcade-loader.cfg" -O "..\..\emulationstation\.emulationstation\es_features_pixn-linux-arcade-loader.cfg" >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies "http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Other_Updates/es_features_pixn-windows-arcade-loader.cfg" -O "..\..\emulationstation\.emulationstation\es_features_pixn-windows-arcade-loader.cfg" >nul 2>&1
+
+REM *******************************************************************************************************************************************************************************************
 
 :END
 
