@@ -1482,13 +1482,16 @@ REM ****************************************************************************
 
 REM This section removes the shortname entires from the gamelist files...
 echo.
+IF EXIST ".\Flags\Skip-Shortnames-Check" goto SKIP
 ping -n 1 127.0.0.1 >nul
 echo Checking for incorrect shortnames, please wait...
 powershell -ExecutionPolicy Bypass -File ".\Scripts\Fix-RetrobatShortname.ps1"
 echo.
 ping -n 1 127.0.0.1 >nul
 echo Check complete...
+:SKIP
 echo.
+
 REM *******************************************************************************************************************************************************************************************
 
 REM This section fixes SuperBrosWar...
