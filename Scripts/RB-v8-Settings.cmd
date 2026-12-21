@@ -356,45 +356,36 @@ REM ****************************************************************************
 REM This adds the PixN custom loaders...
 REM *******************************************************************************************************************************************************************************************
 
-echo.
-echo Adding new PixN Loaders... (if required)
-echo.
-ping -n 1 127.0.0.1 >nul
-IF EXIST ".\Flags\Add-PixN-Emulators-v1" goto SKIP
+REM Cleanup...
 del /Q pixn-linux-arcade-loader.7z >nul 2>&1
 del /Q pixn-windows-arcade-loader.7z >nul 2>&1
-wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/pixn-linux-arcade-loader.7z >nul 2>&1
-wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/pixn-windows-arcade-loader.7z >nul 2>&1
-if %ERRORLEVEL% neq 0 (
-    echo ...Download Failed! - Skipping...
-    %handle_error%
-	goto SKIP
-) else (
-    echo ...Download Completed Successfully...
-)
-ping -n 1 127.0.0.1 >nul
-echo.
-7z x pixn-linux-arcade-loader.7z -aoa -p22446688 -o..\..\emulators\ >nul 2>&1
-7z x pixn-windows-arcade-loader.7z -aoa -p22446688 -o..\..\emulators\ >nul 2>&1
-ping -n 1 127.0.0.1 >nul
-del /Q pixn-linux-arcade-loader.7z >nul 2>&1
-del /Q pixn-windows-arcade-loader.7z >nul 2>&1
-echo Add-PixN-Emulators-v1 > .\Flags\Add-PixN-Emulators-v1
-:SKIP
-echo.
-ping -n 1 127.0.0.1 >nul
-
-REM *******************************************************************************************************************************************************************************************
-REM Update the PixN Linux loader...
-REM *******************************************************************************************************************************************************************************************
-
-echo.
-echo Updating PixN Linux Loader... (if required)
-echo.
-ping -n 1 127.0.0.1 >nul
-IF EXIST ".\Flags\pixn-linux-arcade-loader-v3.11.0" goto SKIP
 del /Q pixn-linux-arcade-loader-v3.11.0.7z >nul 2>&1
-wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/pixn-linux-arcade-loader-v3.11.0.7z >nul 2>&1
+del /Q pixn-windows-arcade-loader-v1.7z >nul 2>&1
+
+del /Q ".\Flags\Add-PixN-Emulators-v1" >nul 2>&1
+del /Q ".\Flags\pixn-linux-arcade-loader-v3.11.0" >nul 2>&1
+del /Q ".\Flags\pixn-windows-arcade-loader-v1" >nul 2>&1
+
+rmdir /S /Q "..\..\emulators\pixn-linux-arcade-loader" >nul 2>&1
+rmdir /S /Q "..\..\emulators\pixn-windows-arcade-loader" >nul 2>&1
+
+del /Q "..\..\emulationstation\emulatorlauncher-pixn.exe" >nul 2>&1
+del /Q "..\..\emulationstation\.emulationstation\es_features_pixn-linux-arcade-loader.cfg" >nul 2>&1
+del /Q "..\..\emulationstation\.emulationstation\es_features_pixn-windows-arcade-loader.cfg" >nul 2>&1
+
+REM *******************************************************************************************************************************************************************************************
+
+REM *******************************************************************************************************************************************************************************************
+REM This adds the Open Arcade Loader...
+REM *******************************************************************************************************************************************************************************************
+
+echo.
+echo Adding the Open Arcade Loader... (if required)
+echo.
+ping -n 1 127.0.0.1 >nul
+IF EXIST ".\Flags\Add-Open-Arcade-Loader-v1" goto SKIP
+del /Q openarcadeloader.7z >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/openarcadeloader.7z >nul 2>&1
 if %ERRORLEVEL% neq 0 (
     echo ...Download Failed! - Skipping...
     %handle_error%
@@ -404,51 +395,50 @@ if %ERRORLEVEL% neq 0 (
 )
 ping -n 1 127.0.0.1 >nul
 echo.
-7z x pixn-linux-arcade-loader-v3.11.0.7z -aoa -p22446688 -o..\..\emulators\ >nul 2>&1
+7z x openarcadeloader.7z -aoa -p22446688 -o..\..\emulators\ >nul 2>&1
 ping -n 1 127.0.0.1 >nul
-del /Q pixn-linux-arcade-loader-v3.11.0.7z >nul 2>&1
-echo pixn-linux-arcade-loader-v3.11.0 > .\Flags\pixn-linux-arcade-loader-v3.11.0
+del /Q openarcadeloader.7z >nul 2>&1
+echo Add-Open-Arcade-Loader-v1 > .\Flags\Add-Open-Arcade-Loader-v1
 :SKIP
 echo.
 ping -n 1 127.0.0.1 >nul
 
 REM *******************************************************************************************************************************************************************************************
-REM Update the PixN Windows loader...
+REM Update the Open Arcade Loader...
 REM *******************************************************************************************************************************************************************************************
 
-echo.
-echo Updating PixN Windows Loader... (if required)
-echo.
-ping -n 1 127.0.0.1 >nul
-IF EXIST ".\Flags\pixn-windows-arcade-loader-v1" goto SKIP
-del /Q pixn-windows-arcade-loader-v1.7z >nul 2>&1
-wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/pixn-windows-arcade-loader-v1.7z >nul 2>&1
-if %ERRORLEVEL% neq 0 (
-    echo ...Download Failed! - Skipping...
-    %handle_error%
-	goto SKIP
-) else (
-    echo ...Download Completed Successfully...
-)
-ping -n 1 127.0.0.1 >nul
-echo.
-7z x pixn-windows-arcade-loader-v1.7z -aoa -p22446688 -o..\..\emulators\ >nul 2>&1
-ping -n 1 127.0.0.1 >nul
-del /Q pixn-windows-arcade-loader-v1.7z >nul 2>&1
-echo pixn-windows-arcade-loader-v1 > .\Flags\pixn-windows-arcade-loader-v1
-:SKIP
-echo.
-ping -n 1 127.0.0.1 >nul
+REM echo.
+REM echo Updating Open Arcade Loader... (if required)
+REM echo.
+REM ping -n 1 127.0.0.1 >nul
+REM IF EXIST ".\Flags\Update-Open-Arcade-Loader-v1" goto SKIP
+REM del /Q openarcadeloader-v1.7z >nul 2>&1
+REM wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/openarcadeloader-v1.7z >nul 2>&1
+REM if %ERRORLEVEL% neq 0 (
+REM     echo ...Download Failed! - Skipping...
+REM     %handle_error%
+REM 	goto SKIP
+REM ) else (
+REM     echo ...Download Completed Successfully...
+REM )
+REM ping -n 1 127.0.0.1 >nul
+REM echo.
+REM 7z x openarcadeloader-v1.7z -aoa -p22446688 -o..\..\emulators\ >nul 2>&1
+REM ping -n 1 127.0.0.1 >nul
+REM del /Q openarcadeloader-v1.7z >nul 2>&1
+REM echo Update-Open-Arcade-Loader-v1 > .\Flags\Update-Open-Arcade-Loader-v1
+REM :SKIP
+REM echo.
+REM ping -n 1 127.0.0.1 >nul
+
 
 REM *******************************************************************************************************************************************************************************************
-REM This adds the PixN custom launchers...
+REM This adds the PixN custom launcher...
 REM *******************************************************************************************************************************************************************************************
 
 wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies "http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Other_Updates/emulatorlauncher-pixn.exe" -O "..\..\emulationstation\emulatorlauncher-pixn.exe" >nul 2>&1
 wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies "http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Other_Updates/pixn-mount.exe" -O "..\..\emulationstation\mount.exe" >nul 2>&1
-
-wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies "http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Other_Updates/es_features_pixn-linux-arcade-loader.cfg" -O "..\..\emulationstation\.emulationstation\es_features_pixn-linux-arcade-loader.cfg" >nul 2>&1
-wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies "http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Other_Updates/es_features_pixn-windows-arcade-loader.cfg" -O "..\..\emulationstation\.emulationstation\es_features_pixn-windows-arcade-loader.cfg" >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies "http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Other_Updates/es_features_openarcadeloader.cfg" -O "..\..\emulationstation\.emulationstation\es_features_openarcadeloader.cfg" >nul 2>&1
 
 REM *******************************************************************************************************************************************************************************************
 
