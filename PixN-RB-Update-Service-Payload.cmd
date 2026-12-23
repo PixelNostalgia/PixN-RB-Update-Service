@@ -920,9 +920,9 @@ REM ****************************************************************************
 echo Checking the ShadPS4 Emulator...
 echo.
 ping -n 1 127.0.0.1 >nul
-IF EXIST ".\Flags\shadps4-emu-v2" goto SKIP
-del /Q shadps4_dec2025.7z >nul 2>&1
-wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/shadps4_dec2025.7z >nul 2>&1
+IF EXIST ".\Flags\shadps4-emu-v3" goto SKIP
+del /Q shadps4-23-Dec-2026.7z >nul 2>&1
+wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/shadps4-23-Dec-2026.7z >nul 2>&1
 if %ERRORLEVEL% neq 0 (
     echo ...Download Failed! - Skipping...
     %handle_error%
@@ -932,15 +932,10 @@ if %ERRORLEVEL% neq 0 (
 )
 ping -n 1 127.0.0.1 >nul
 echo.
-7z x shadps4_dec2025.7z -aoa -p22446688 -o.\ >nul 2>&1
-md ..\..\emulators\shadps4 >nul 2>&1
-echo.
-echo ...Copying files...
-xcopy shadps4 ..\..\emulators\shadps4\ /S /E /I /Q /H /Y /R >nul 2>&1
+7z x shadps4-23-Dec-2026.7z -aoa -p22446688 -o..\..\emulators\ >nul 2>&1
 ping -n 1 127.0.0.1 >nul
-del /Q shadps4_dec2025.7z >nul 2>&1
-rmdir /S /Q shadps4 >nul 2>&1
-echo shadps4-emu-v2 > .\Flags\shadps4-emu-v2
+del /Q shadps4-23-Dec-2026.7z >nul 2>&1
+echo shadps4-emu-v3 > .\Flags\shadps4-emu-v3
 :SKIP
 echo.
 ping -n 1 127.0.0.1 >nul
