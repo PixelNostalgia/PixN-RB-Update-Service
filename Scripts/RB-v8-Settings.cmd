@@ -383,7 +383,7 @@ echo.
 echo Updating Open Arcade Loader... (if required)
 echo.
 ping -n 1 127.0.0.1 >nul
-start /wait .\Scripts\Download-OAL.bat
+REM start /wait .\Scripts\Download-OAL.bat
 ping -n 2 127.0.0.1 >nul
 echo.
 7z x open-arcade-loader-win64-full.zip -aoa -o..\..\emulators\ >nul 2>&1
