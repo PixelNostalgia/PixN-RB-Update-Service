@@ -13,6 +13,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-Expression ([IO.F
 set "RC=%errorlevel%"
 REM pause
 exit /b %RC%
+exit
 #>
 
 $ErrorActionPreference = 'Stop'
