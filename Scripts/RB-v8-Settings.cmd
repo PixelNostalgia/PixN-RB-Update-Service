@@ -376,34 +376,6 @@ del /Q "..\..\emulationstation\.emulationstation\es_features_pixn-windows-arcade
 REM *******************************************************************************************************************************************************************************************
 
 REM *******************************************************************************************************************************************************************************************
-REM This adds the Open Arcade Loader...
-REM *******************************************************************************************************************************************************************************************
-
-echo.
-echo Adding the Open Arcade Loader... (if required)
-echo.
-ping -n 1 127.0.0.1 >nul
-IF EXIST ".\Flags\Add-Open-Arcade-Loader-v1" goto SKIP
-del /Q openarcadeloader.7z >nul 2>&1
-wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/openarcadeloader.7z >nul 2>&1
-if %ERRORLEVEL% neq 0 (
-    echo ...Download Failed! - Skipping...
-    %handle_error%
-	goto SKIP
-) else (
-    echo ...Download Completed Successfully...
-)
-ping -n 1 127.0.0.1 >nul
-echo.
-7z x openarcadeloader.7z -aoa -p22446688 -o..\..\emulators\ >nul 2>&1
-ping -n 1 127.0.0.1 >nul
-del /Q openarcadeloader.7z >nul 2>&1
-echo Add-Open-Arcade-Loader-v1 > .\Flags\Add-Open-Arcade-Loader-v1
-:SKIP
-echo.
-ping -n 1 127.0.0.1 >nul
-
-REM *******************************************************************************************************************************************************************************************
 REM Update the Open Arcade Loader...
 REM *******************************************************************************************************************************************************************************************
 
@@ -411,24 +383,12 @@ echo.
 echo Updating Open Arcade Loader... (if required)
 echo.
 ping -n 1 127.0.0.1 >nul
-IF EXIST ".\Flags\Update-Open-Arcade-Loader-v0.22" goto SKIP
-del /Q openarcadeloader-v0.22.7z >nul 2>&1
-wget --progress=bar:binary --no-check-certificate --no-cache --no-cookies http://rgsretro1986.ds78102.seedhost.eu/update/RetroBat/Emulator_Updates/openarcadeloader-v0.22.7z >nul 2>&1
-if %ERRORLEVEL% neq 0 (
-    echo ...Download Failed! - Skipping...
-    %handle_error%
-	goto SKIP
-) else (
-    echo ...Download Completed Successfully...
-)
-ping -n 1 127.0.0.1 >nul
+start /wait .\Scripts\Download-OAL.bat
+ping -n 2 127.0.0.1 >nul
 echo.
-7z x openarcadeloader-v0.22.7z -aoa -p22446688 -o..\..\emulators\ >nul 2>&1
-ping -n 1 127.0.0.1 >nul
-del /Q openarcadeloader-v0.22.7z >nul 2>&1
-echo Update-Open-Arcade-Loader-v0.22 > .\Flags\Update-Open-Arcade-Loader-v0.22
-:SKIP
-echo.
+7z x open-arcade-loader-win64-full.zip -aoa -o..\..\emulators\ >nul 2>&1
+ping -n 2 127.0.0.1 >nul
+del /Q open-arcade-loader-win64-full.zip >nul 2>&1
 ping -n 1 127.0.0.1 >nul
 
 REM *******************************************************************************************************************************************************************************************
