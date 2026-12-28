@@ -4,16 +4,13 @@ title Open Arcade Loader Updater
 REM Text color code for Light Green is A
 set "colorCode=A"
 color %colorCode%
-ping -n 2 127.0.0.1 >nul
-echo.
 
 set "SCRIPT_FILE=%~f0"
 set "SCRIPT_DIR=%~dp0"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-Expression ([IO.File]::ReadAllText($env:SCRIPT_FILE))"
 set "RC=%errorlevel%"
-REM pause
+if /i not "%~1"=="/nopause" pause
 exit /b %RC%
-exit
 #>
 
 $ErrorActionPreference = 'Stop'
