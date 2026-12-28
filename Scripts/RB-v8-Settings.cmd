@@ -386,9 +386,9 @@ ping -n 1 127.0.0.1 >nul
 call .\Scripts\Download-OAL.bat /nopause
 ping -n 2 127.0.0.1 >nul
 echo.
-7z x open-arcade-loader-win64-full.zip -aoa -o..\..\emulators\ >nul 2>&1
+7z x .\Scripts\open-arcade-loader-win64-full.zip -aoa -o..\..\emulators\ >nul 2>&1
 ping -n 2 127.0.0.1 >nul
-del /Q open-arcade-loader-win64-full.zip >nul 2>&1
+del /Q .\Scripts\open-arcade-loader-win64-full.zip >nul 2>&1
 ping -n 1 127.0.0.1 >nul
 
 REM *******************************************************************************************************************************************************************************************
